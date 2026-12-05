@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesial Buat Kamu ✨</title>
+    <!-- Mengambil font yang lucu dan estetik dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffd1dc, #e0bbe4, #ffdfba);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #5c5552;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #d47a94;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 15px;
+            margin-bottom: 25px;
+            color: #7a6e6b;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #f8c8d8;
+            border-radius: 15px;
+            font-size: 14px;
+            font-family: 'Quicksand', sans-serif;
+            outline: none;
+            transition: border-color 0.3s;
+            text-align: center;
+            margin-bottom: 15px;
+            background: #fff;
+        }
+
+        input[type="password"]:focus {
+            border-color: #d47a94;
+        }
+
+        button {
+            background-color: #d47a94;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Quicksand', sans-serif;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #c0657e;
+            transform: translateY(-2px);
+        }
+
+        .error-msg {
+            color: #e57373;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Halaman Kedua (Pesan Kiasan) */
+        .hidden {
+            display: none;
+        }
+
+        .content-box {
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quote {
+            font-style: italic;
+            line-height: 1.6;
+            color: #6b5b59;
+            margin-bottom: 20px;
+            background: #fff9fb;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #d47a94;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HALAMAN 1: KOTAK LOGIN KODE -->
+    <div class="card" id="loginCard">
+        <div style="font-size: 40px; margin-bottom: 10px;">💐✨</div>
+        <h1>Area Rahasia</h1>
+        <p>Masukkan kodenya donkk sayang</p>
+        
+        <input type="password" id="codeKey" placeholder="Ketik kodenya di sini...">
+        <button onclick="checkCode()">Buka Lembaran 🌸</button>
+        <div id="errorMsg" class="error-msg">Ihh, masa salah sih🙄</div>
+    </div>
+
+    <!-- HALAMAN 2: KONTEN KATA-KATA LUCU & PENUH MAKNA -->
+    <div class="card hidden" id="contentCard">
+        <div class="content-box">
+            <div style="font-size: 40px; margin-bottom: 10px;">🍀🎀</div>
+            <h1>Yeay yippie masukk <3</h1>
+            <p style="margin-bottom: 15px;">Sebuah pesan kecil untukmu:</p>
+            
+            <div class="quote">
+                Kecantikanmu adalah puisi yang tak pernah selesai di tulis oleh semesta , saat kau menatapku , rasanya ribuan bintang jatuh , bersujud pada binar matamu . bahkan rembulan pun meredup , malu bersanding dengan senyumanmu yang menghentikan waktu , kau bukan sekedar indah , kau adalah mahakarya tuhan yang bernapas🍃🌞
+            </div>
+
+            <p style="font-size: 13px; color: #9c8b89;">Semoga harimu selalu selembut kapas dan secerah senyum hangat! I LOVE YOU SE MUCH🌷</p>
+        </div>
+    </div>
+
+    <script>
+        function checkCode() {
+            const inputVal = document.getElementById('codeKey').value;
+            const errorMsg = document.getElementById('errorMsg');
+            const loginCard = document.getElementById('loginCard');
+            const contentCard = document.getElementById('contentCard');
+
+            // Cek apakah kode sesuai dengan permintaan
+            if (inputVal === 'ilakesayangankelo') {
+                loginCard.style.opacity = '0';
+                setTimeout(() => {
+                    loginCard.classList.add('hidden');
+                    contentCard.classList.remove('hidden');
+                }, 400);
+            } else {
+                errorMsg.style.display = 'block';
+                // Efek getar kecil pada input jika salah
+                const inputElem = document.getElementById('codeKey');
+                inputElem.style.transform = 'translateX(5px)';
+                setTimeout(() => inputElem.style.transform = 'translateX(-5px)', 100);
+                setTimeout(() => inputElem.style.transform = 'translateX(0)', 200);
+            }
+        }
+    </script>
+</body>
+</html>
