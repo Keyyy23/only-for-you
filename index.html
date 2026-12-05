@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesial Buat Kamu ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            /* Menggunakan nama file foto barumu */
+            background-image: url('kesayangan.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #4a5751;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Lapisan transparan tipis di atas background */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(241, 238, 227, 0.35); 
+            z-index: 1;
+        }
+
+        .card {
+            position: relative;
+            /* Opacity kartu diturunkan agar background fotonya makin jelas terlihat */
+            background: rgba(241, 238, 227, 0.72);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(133, 158, 145, 0.25);
+            border: 2px solid rgba(245, 224, 227, 0.8);
+            text-align: center;
+            max-width: 400px;
+            width: 80%;
+            transition: all 0.5s ease;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 23px;
+            color: #859E91;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 14.5px;
+            margin-bottom: 20px;
+            color: #6b7a73;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #F9C7D3;
+            border-radius: 15px;
+            font-size: 14px;
+            font-family: 'Quicksand', sans-serif;
+            outline: none;
+            text-align: center;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #4a5751;
+        }
+
+        .main-btn {
+            background-color: rgba(153, 171, 115, 0.9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Quicksand', sans-serif;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .main-btn:hover {
+            background-color: #859E91;
+            transform: translateY(-2px);
+        }
+
+        .error-msg {
+            color: #d9778b;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .quote {
+            font-style: italic;
+            line-height: 1.65;
+            color: #4a5751;
+            margin-bottom: 18px;
+            background: rgba(245, 224, 227, 0.65);
+            padding: 18px;
+            border-radius: 18px;
+            border-left: 5px solid #99AB73;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        /* TOMBOL TRAPESIUM TUMPUL DI SAMPING KANAN */
+        .btn-kanan {
+            position: absolute;
+            right: -36px;
+            top: 50%;
+            transform: translateY(-50%) perspective(120px) rotateY(18deg);
+            width: 40px;
+            height: 105px;
+            background-color: #F9C7D3;
+            color: #5c4b51;
+            border: 2px solid #F1EEE3;
+            border-radius: 6px 20px 20px 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 11px;
+            writing-mode: vertical-rl;
+            letter-spacing: 1px;
+            box-shadow: 4px 6px 15px rgba(133, 158, 145, 0.25);
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .btn-kanan:hover {
+            background-color: #99AB73;
+            color: #fff;
+            right: -40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HALAMAN 1 -->
+    <div class="card" id="loginCard">
+        <div style="font-size: 38px; margin-bottom: 8px;">💐✨</div>
+        <h1>Area Rahasia</h1>
+        <p>Masukkan kodenya donkk sayang</p>
+        
+        <input type="password" id="codeKey" placeholder="Ketik kodenya di sini...">
+        <button class="main-btn" onclick="checkCode()">Buka Lembaran 🌸</button>
+        <div id="errorMsg" class="error-msg">Ihh, masa salah sih🙄</div>
+    </div>
+
+    <!-- HALAMAN 2 -->
+    <div class="card hidden" id="contentCard">
+        <button class="btn-kanan" onclick="goToPage3()">NEXT ➔</button>
+
+        <div style="font-size: 38px; margin-bottom: 8px;">🍀🎀</div>
+        <h1>Yeay yippie masukk &lt;3</h1>
+        <p style="margin-bottom: 12px;">Sebuah pesan kecil untukmu:</p>
+        
+        <div class="quote">
+            Kecantikanmu adalah puisi yang tak pernah selesai di tulis oleh semesta , saat kau menatapku , rasanya ribuan bintang jatuh , bersujud pada binar matamu . bahkan rembulan pun meredup , malu bersanding dengan senyumanmu yang menghentikan waktu , kau bukan sekedar indah , kau adalah mahakarya tuhan yang bernapas🍃🌞
+        </div>
+
+        <p style="font-size: 13px; color: #859E91; margin-bottom: 0;">Semoga harimu selalu selembut kapas dan secerah senyum hangat! I LOVE YOU SE MUCH🌷</p>
+    </div>
+
+    <!-- HALAMAN 3 -->
+    <div class="card hidden" id="contentCard2">
+        <button class="btn-kanan" onclick="backToPage2()">BACK ➔</button>
+
+        <div style="font-size: 38px; margin-bottom: 8px;">🌙🌿</div>
+        <h1>Untuk Setiap Sisimu</h1>
+        
+        <div class="quote">
+            aku tak hanya menadah cahaya dari purnama di matamu, tetapi juga rela menyelami palung kelam tempat lukamu bersemayam. tak sekadar bagian terbaikmu yang kupuja, melainkan setiap sisi rapuhmu pun akan kucumbu dengan cinta. akan kudekap setiap getar cemas dan retak di jiwamu, sebab mencintaimu bagiku adalah kesediaan untuk tetap menetap, bahkan pada reruntuhan paling senyap di dalam dirimu.
+        </div>
+
+        <p style="font-size: 13.5px; font-weight: 600; color: #859E91; margin-bottom: 0;">
+            Tuhan menyayangimu dengan seribu cara, aku salah satunya. 🤍✨
+        </p>
+    </div>
+
+    <script>
+        function checkCode() {
+            const inputVal = document.getElementById('codeKey').value;
+            const errorMsg = document.getElementById('errorMsg');
+            const loginCard = document.getElementById('loginCard');
+            const contentCard = document.getElementById('contentCard');
+
+            if (inputVal === 'ilakesayangankelo') {
+                loginCard.classList.add('hidden');
+                contentCard.classList.remove('hidden');
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        function goToPage3() {
+            document.getElementById('contentCard').classList.add('hidden');
+            document.getElementById('contentCard2').classList.remove('hidden');
+        }
+
+        function backToPage2() {
+            document.getElementById('contentCard2').classList.add('hidden');
+            document.getElementById('contentCard').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
